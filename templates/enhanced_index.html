@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Steam Workshop Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/enhanced_style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fab fa-steam"></i> Enhanced Steam Workshop Downloader</h1>
+            <p class="subtitle">Download and extract Steam Workshop content with private sessions</p>
+            <div class="session-info">
+                <span><i class="fas fa-user-secret"></i> Private Session</span>
+                <span id="session-id"><i class="fas fa-fingerprint"></i> Loading...</span>
+                <span id="download-count"><i class="fas fa-download"></i> 0 downloads</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="download-form">
+                <h2><i class="fas fa-download"></i> Download Workshop Item</h2>
+                <form id="downloadForm">
+                    <div class="form-group">
+                        <label for="workshopUrl">Steam Workshop URL</label>
+                        <input type="url" id="workshopUrl" name="workshopUrl" 
+                               placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=123456789" 
+                               required>
+                        <small>Enter the full URL of the workshop item</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gameId">Game</label>
+                        <select id="gameId" name="gameId" required>
+                            <option value="">Select a game...</option>
+                        </select>
+                        <div id="gameInfo" class="game-info" style="display: none;">
+                            <span id="gmaSupport"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Start Download
+                    </button>
+                </form>
+            </section>
+
+            <section class="status-section">
+                <h2><i class="fas fa-chart-line"></i> Download Status</h2>
+                <div class="session-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Your downloads are private to this session only</p>
+                </div>
+                <div id="statusContainer">
+                    <div class="no-downloads">
+                        <i class="fas fa-info-circle"></i>
+                        <p>No downloads in progress. Start a download to see status here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="downloads-section">
+                <h2><i class="fas fa-folder-open"></i> Your Downloads</h2>
+                <div class="session-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Downloads:</span>
+                        <span id="total-downloads" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Session Age:</span>
+                        <span id="session-age" class="stat-value">Just started</span>
+                    </div>
+                </div>
+                <div id="downloadsList">
+                    <div class="no-downloads">
+                        <i class="fas fa-folder"></i>
+                        <p>No downloads completed yet.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Enhanced with GMA extraction & private sessions | <a href="https://developer.valvesoftware.com/wiki/SteamCMD" target="_blank">SteamCMD Documentation</a></p>
+        </footer>
+    </div>
+
+    <!-- Modal for download details -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Download Details</h3>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/enhanced_app.js') }}"></script>
+</body>
+</html>
